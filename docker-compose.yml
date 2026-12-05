@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    image: fraud-detection:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FRAUD_API_KEY: ${FRAUD_API_KEY:-}
+      FRAUD_THRESHOLD: ${FRAUD_THRESHOLD:-}
+    volumes:
+      - runtime:/app/runtime
+    restart: unless-stopped
+
+  dashboard:
+    image: fraud-detection:local
+    depends_on:
+      - api
+    command: ["python", "-m", "streamlit", "run", "app/dashboard/streamlit_app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      HEALTH_URL: http://127.0.0.1:8501/_stcore/health
+      FRAUD_THRESHOLD: ${FRAUD_THRESHOLD:-}
+    volumes:
+      - runtime:/app/runtime
+    restart: unless-stopped
+
+volumes:
+  runtime:

@@ -1,0 +1,45 @@
+seed: 42
+paths:
+  raw_dataset: data/raw/creditcard.csv
+  synthetic_dataset: data/processed/synthetic_creditcard.csv
+  sample_directory: data/sample
+  model_directory: artifacts/models
+  report_directory: artifacts/reports
+  database: database/fraud_monitor.db
+synthetic:
+  rows: 60000
+  fraud_rate: 0.006
+  duplicate_rate: 0.002
+split:
+  validation_size: 0.2
+  test_size: 0.2
+sampling:
+  smote_ratio: 0.1
+  smote_neighbors: 5
+tuning:
+  folds: 3
+  max_candidates: 12
+  max_rows: 60000
+selection:
+  tolerance: 0.005
+threshold:
+  strategy: f_beta
+  beta: 2.0
+  false_negative_cost: 50.0
+  false_positive_cost: 1.0
+  minimum_recall: 0.85
+risk:
+  medium: 0.10
+  high: 0.40
+  critical: 0.75
+explainability:
+  background_rows: 100
+  permutations: 200
+  top_features: 6
+monitoring:
+  minimum_rows_for_drift: 100
+  psi_warning: 0.1
+  psi_alert: 0.25
+api:
+  max_batch_size: 1000
+  max_body_bytes: 2000000
